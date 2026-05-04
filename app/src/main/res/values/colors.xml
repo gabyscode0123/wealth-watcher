@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aero_blue">#0479CC</color>
+    <color name="aero_blue_dark">#0032DB</color>
+    <color name="aero_green">#71AB23</color>
+    <color name="aero_orange">#D55E0F</color>
+    <color name="aero_background_top">#D9F0FF</color>
+    <color name="aero_background_middle">#E4F7D0</color>
+    <color name="aero_background_bottom">#FFF0C8</color>
+    <color name="aero_text">#0032DB</color>
+    <color name="aero_text_muted">#0479CC</color>
+    <color name="aero_hint">#50B6EA</color>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <issue id="GradleDependency" severity="ignore" />
+    <issue id="OldTargetApi" severity="ignore" />
+
+    <issue id="UnusedResources">
+        <ignore path="app/src/main/res/drawable-nodpi/utsalogo.png" />
+    </issue>
+</lint>

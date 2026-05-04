@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.FinancialPlanner" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/aero_blue</item>
+        <item name="colorPrimaryVariant">@color/aero_blue_dark</item>
+        <item name="colorOnPrimary">@color/aero_text</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/aero_green</item>
+        <item name="colorSecondaryVariant">@color/aero_orange</item>
+        <item name="colorOnSecondary">@color/aero_text</item>
+        <!-- Status bar color. -->
+        <item name="android:navigationBarColor">@color/aero_background_bottom</item>
+        <item name="android:statusBarColor">@color/aero_background_top</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:fontFamily">sans-serif-light</item>
+        <item name="fontFamily">sans-serif-light</item>
+        <!-- Customize your theme here. -->
+    </style>
+</resources>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/aero_background"
+    android:padding="24dp"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:id="@+id/menuGlassPanel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/IncomeExpensesBtn"
+            style="@style/AppButtonText"
+            android:layout_width="240dp"
+            android:layout_height="60dp"
+            android:backgroundTint="@color/aero_blue"
+            android:elevation="8dp"
+            android:text="@string/income_and_expenses"
+            app:cornerRadius="20dp" />
+
+        <Button
+            android:id="@+id/AnalysisBtn"
+            style="@style/AppButtonText"
+            android:layout_width="240dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="18dp"
+            android:backgroundTint="@color/aero_green"
+            android:elevation="8dp"
+            android:text="@string/analysis"
+            app:cornerRadius="20dp" />
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="28dp"
+            android:contentDescription="@string/app_logo"
+            app:srcCompat="@drawable/wealth_watcher_logo" />
+
+        <Button
+            android:id="@+id/LogOutBtn"
+            style="@style/AppButtonText"
+            android:layout_width="240dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="@color/aero_orange"
+            android:elevation="8dp"
+            android:text="@string/log_out"
+            app:cornerRadius="18dp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

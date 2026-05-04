@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/aero_background"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:layout_margin="16dp"
+        android:padding="20dp"
+        tools:context=".IncomeExpenseActivity">
+
+    <!-- Month + Year -->
+    <TextView
+        android:id="@+id/monthLabel_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/month"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="@id/month_dropdown" />
+
+    <TextView
+        android:id="@+id/yearLabel_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/year"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="@id/year_dropdown" />
+
+    <Spinner
+        android:id="@+id/month_dropdown"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toBottomOf="@id/monthLabel_textView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/year_dropdown"
+        app:layout_constraintHorizontal_weight="1"
+        android:layout_marginTop="6dp" />
+
+    <Spinner
+        android:id="@+id/year_dropdown"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toBottomOf="@id/yearLabel_textView"
+        app:layout_constraintStart_toEndOf="@id/month_dropdown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        android:layout_marginTop="6dp" />
+
+    <!-- Income Label -->
+    <TextView
+        android:id="@+id/incomeLabel_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/income"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/aero_green"
+        android:layout_marginTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/month_dropdown"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Income Headers -->
+    <TextView
+        android:id="@+id/incomeDescription_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/description"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/incomeLabel_textView"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/incomeAmount_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/amount"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/incomeLabel_textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <!-- Income Table -->
+    <TableLayout
+        android:id="@+id/income_tableLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/incomeDescription_textView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TableRow tools:ignore="UselessParent">
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="0dp"
+                android:layout_weight="2"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/source"
+                android:inputType="textCapWords"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="@color/aero_text_muted"
+                android:textColorHint="@color/aero_hint"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/currency_hint"
+                android:inputType="numberDecimal"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="@color/aero_text_muted"
+                android:textColorHint="@color/aero_hint"
+                android:textStyle="bold" />
+        </TableRow>
+
+    </TableLayout>
+
+    <Button
+        android:id="@+id/addIncomeButton"
+        style="@style/AppButtonText"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/aero_green"
+        android:contentDescription="@string/add_income_source"
+        android:elevation="6dp"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:insetLeft="0dp"
+        android:insetRight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="@string/add_symbol"
+        android:textSize="24sp"
+        app:cornerRadius="24dp"
+        app:layout_constraintEnd_toEndOf="@id/income_tableLayout"
+        app:layout_constraintTop_toBottomOf="@id/income_tableLayout" />
+
+    <!-- Expense Label -->
+    <TextView
+        android:id="@+id/expensesLabel_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/expenses"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/aero_orange"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/addIncomeButton"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Expense Headers -->
+    <TextView
+        android:id="@+id/expenseDesc_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/description"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/expensesLabel_textView"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/expenseAmount_textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/amount"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/expensesLabel_textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="8dp" />
+
+    <!-- Expense Table -->
+    <TableLayout
+        android:id="@+id/expense_tableLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/expenseDesc_textView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TableRow tools:ignore="UselessParent">
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="0dp"
+                android:layout_weight="2"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/expense"
+                android:inputType="textCapWords"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="@color/aero_text_muted"
+                android:textColorHint="@color/aero_hint"
+                android:textStyle="bold" />
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/currency_hint"
+                android:inputType="numberDecimal"
+                android:padding="10dp"
+                android:singleLine="true"
+                android:textColor="@color/aero_text_muted"
+                android:textColorHint="@color/aero_hint"
+                android:textStyle="bold" />
+        </TableRow>
+
+    </TableLayout>
+
+    <Button
+        android:id="@+id/addExpenseButton"
+        style="@style/AppButtonText"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="@color/aero_orange"
+        android:contentDescription="@string/add_expense_source"
+        android:elevation="6dp"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:insetLeft="0dp"
+        android:insetRight="0dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:padding="0dp"
+        android:text="@string/add_symbol"
+        android:textSize="24sp"
+        app:cornerRadius="24dp"
+        app:layout_constraintEnd_toEndOf="@id/expense_tableLayout"
+        app:layout_constraintTop_toBottomOf="@id/expense_tableLayout" />
+
+    <!-- Starting + Goal -->
+    <TextView
+        android:id="@+id/startingIncomeLabel_textView"
+        android:layout_width="112dp"
+        android:layout_height="48dp"
+        android:gravity="end|center_vertical"
+        android:text="@string/starting_income"
+        android:textStyle="bold"
+        android:labelFor="@id/startingIncome_editText"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/addExpenseButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/startingIncome_editText"
+        app:layout_constraintHorizontal_chainStyle="packed" />
+
+    <EditText
+        android:id="@+id/startingIncome_editText"
+        android:layout_width="120dp"
+        android:layout_height="48dp"
+        android:background="@android:color/transparent"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal"
+        android:padding="10dp"
+        android:textColor="@color/aero_text"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/startingIncomeLabel_textView"
+        app:layout_constraintBottom_toBottomOf="@id/startingIncomeLabel_textView"
+        app:layout_constraintStart_toEndOf="@id/startingIncomeLabel_textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="12dp" />
+
+    <TextView
+        android:id="@+id/goalLabel_textView"
+        android:layout_width="112dp"
+        android:layout_height="48dp"
+        android:gravity="end|center_vertical"
+        android:text="@string/goal"
+        android:textStyle="bold"
+        android:labelFor="@id/goal_editText"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/startingIncomeLabel_textView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/goal_editText"
+        app:layout_constraintHorizontal_chainStyle="packed" />
+
+    <EditText
+        android:id="@+id/goal_editText"
+        android:layout_width="120dp"
+        android:layout_height="48dp"
+        android:background="@android:color/transparent"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal"
+        android:padding="10dp"
+        android:textColor="@color/aero_text"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/goalLabel_textView"
+        app:layout_constraintBottom_toBottomOf="@id/goalLabel_textView"
+        app:layout_constraintStart_toEndOf="@id/goalLabel_textView"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="12dp" />
+
+    <!-- Save Button -->
+    <Button
+        android:id="@+id/save_btn"
+        style="@style/AppButtonText"
+        android:layout_width="212dp"
+        android:layout_height="56dp"
+        android:text="@string/save"
+        android:backgroundTint="@color/aero_green"
+        android:elevation="6dp"
+        android:layout_marginTop="16dp"
+        app:cornerRadius="20dp"
+        app:layout_constraintTop_toBottomOf="@id/goal_editText"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>
