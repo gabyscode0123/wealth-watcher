@@ -1,4 +1,4 @@
-# Wealth Watcher - Budget Tracker
+# Wealth Watcher
 
 Wealth Watcher is a mobile budgeting app for tracking monthly income and expenses, then visualizing the data through financial insights. The project includes the original Android Studio implementation and a native iOS Simulator port built with Xcode.
 
