@@ -51,7 +51,3 @@ If the Simulator app is not visible:
 ```bash
 open -a Simulator
 ```
-
-## Notes
-
-This repo is intended as a portfolio project showing mobile UI development, local persistence, data-entry workflows, cross-platform adaptation, and basic financial data visualization.
